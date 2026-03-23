@@ -1,0 +1,1085 @@
+/* ============================================================
+   STIPED — Oil Can Color Scheme × Titleist T150 Design Lines
+   
+   COLOR PALETTE (Vokey Oil Can PVD):
+     --copper:        #B87333   rich copper / oil can core
+     --copper-light:  #D4956A   lighter copper highlight  
+     --copper-dark:   #8B5A2B   deep aged copper
+     --bronze:        #CD7F32   bright bronze accent
+     --patina:        #4A6741   aged verdigris patina
+     --oil-black:     #1A1612   dark oil can finish
+     --oil-dark:      #2A231D   dark warm brown
+     --oil-mid:       #3D3328   mid-tone warm brown
+     --iron-silver:   #C8C0B8   matte chrome (T150 finish)
+     --cream:         #F5F0E8   warm cream background
+     --parchment:     #EDE7DB   card background
+   
+   DESIGN LANGUAGE (T150):
+     - Thin toplines → thin borders, minimal weight
+     - Compact shapes → tight border-radius, precise spacing
+     - Matte finish → no glossy gradients, subtle textures
+     - Progressive blade lengths → graduated section sizing
+     - Cavity precision → sharp inner detail, soft outer shell
+     - Forged confidence → bold typography, restrained color
+   ============================================================ */
+
+:root {
+  --copper: #B87333;
+  --copper-light: #D4956A;
+  --copper-dark: #8B5A2B;
+  --bronze: #CD7F32;
+  --patina: #4A6741;
+  --oil-black: #1A1612;
+  --oil-dark: #2A231D;
+  --oil-mid: #3D3328;
+  --iron-silver: #C8C0B8;
+  --iron-silver-light: #E0DAD2;
+  --cream: #F5F0E8;
+  --parchment: #EDE7DB;
+  --text-primary: #1A1612;
+  --text-secondary: #6B5E52;
+  --text-muted: #9B8E82;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--cream);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── ANIMATIONS ────────────────────────────── */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger product cards */
+.product-card.fade-in:nth-child(1) { transition-delay: 0s; }
+.product-card.fade-in:nth-child(2) { transition-delay: 0.1s; }
+.product-card.fade-in:nth-child(3) { transition-delay: 0.2s; }
+.product-card.fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+/* ── TOP BAR ───────────────────────────────── */
+
+.top-bar {
+  background: var(--oil-black);
+  color: var(--iron-silver);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--oil-mid);
+}
+
+.top-bar-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.top-bar .separator {
+  color: var(--oil-mid);
+  margin: 0 4px;
+}
+
+/* ── NAVBAR (T150 thin topline) ────────────── */
+
+.navbar {
+  background: rgba(26, 22, 18, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--copper-dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.navbar.scrolled {
+  border-bottom-color: var(--copper);
+  box-shadow: 0 1px 20px rgba(184, 115, 51, 0.15);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--cream);
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--copper), var(--copper-dark));
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  /* T150-inspired: thin border like topline */
+  border: 1px solid var(--copper-light);
+}
+
+.logo-text {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--copper-light);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: var(--iron-silver);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+  transition: color var(--transition);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--copper);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover {
+  color: var(--copper-light);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-icon {
+  background: none;
+  border: none;
+  color: var(--iron-silver);
+  cursor: pointer;
+  padding: 6px;
+  transition: color var(--transition);
+  position: relative;
+}
+
+.nav-icon:hover {
+  color: var(--copper-light);
+}
+
+.cart-count {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  background: var(--copper);
+  color: var(--cream);
+  font-size: 9px;
+  font-weight: 700;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--iron-silver);
+  cursor: pointer;
+}
+
+/* ── HERO (T150 forged precision) ──────────── */
+
+.hero {
+  background: var(--oil-black);
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0 100px;
+  /* Matte texture feel */
+  background-image: 
+    radial-gradient(ellipse at 70% 50%, rgba(184, 115, 51, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(139, 90, 43, 0.05) 0%, transparent 50%);
+}
+
+.hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  /* T150 groove-inspired parallel lines */
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 79px,
+    rgba(184, 115, 51, 0.04) 79px,
+    rgba(184, 115, 51, 0.04) 80px
+  );
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 16px;
+  /* Topline-thin underline */
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--copper-dark);
+  display: inline-block;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+
+.hero-accent {
+  color: var(--copper);
+  /* Oil can shimmer */
+  background: linear-gradient(135deg, var(--copper-dark), var(--copper), var(--copper-light), var(--copper));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  color: var(--iron-silver);
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 460px;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-badges {
+  display: flex;
+  gap: 32px;
+}
+
+.badge {
+  text-align: center;
+}
+
+.badge-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--copper-light);
+}
+
+.badge-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* T150 Iron Silhouette – CSS illustration */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-iron-silhouette {
+  position: relative;
+  width: 280px;
+  height: 400px;
+  /* Subtle glow */
+  filter: drop-shadow(0 0 40px rgba(184, 115, 51, 0.15));
+}
+
+.iron-head {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  width: 120px;
+  height: 160px;
+  /* T150 compact player's shape */
+  border-radius: 8px 8px 20px 30px;
+  background: linear-gradient(160deg, var(--copper-dark), var(--copper), var(--copper-light) 80%);
+  border: 1px solid var(--copper-light);
+  /* Matte finish */
+  box-shadow: 
+    inset 0 0 30px rgba(0, 0, 0, 0.3),
+    0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.iron-hosel {
+  position: absolute;
+  top: 130px;
+  left: 50%;
+  transform: translateX(-18px) rotate(-8deg);
+  width: 12px;
+  height: 60px;
+  background: linear-gradient(to right, var(--iron-silver), #A09890, var(--iron-silver));
+  border-radius: 3px;
+}
+
+.iron-shaft {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-16px) rotate(-8deg);
+  width: 6px;
+  height: 140px;
+  background: linear-gradient(to right, var(--iron-silver-light), #A09890, var(--iron-silver-light));
+  border-radius: 3px;
+  transform-origin: bottom center;
+}
+
+/* T150 progressive grooves */
+.iron-groove {
+  position: absolute;
+  left: 50%;
+  height: 1.5px;
+  background: rgba(26, 22, 18, 0.5);
+  border-radius: 1px;
+  transform: translateX(-50%) rotate(-8deg);
+}
+
+.iron-groove-1 { bottom: 100px; width: 70px; }
+.iron-groove-2 { bottom: 112px; width: 72px; }
+.iron-groove-3 { bottom: 124px; width: 74px; }
+.iron-groove-4 { bottom: 136px; width: 72px; }
+.iron-groove-5 { bottom: 148px; width: 68px; }
+.iron-groove-6 { bottom: 160px; width: 62px; }
+.iron-groove-7 { bottom: 172px; width: 54px; }
+
+/* ── BUTTONS ───────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--copper), var(--copper-dark));
+  color: var(--cream);
+  border: 1px solid var(--copper);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--copper-light), var(--copper));
+  box-shadow: 0 4px 20px rgba(184, 115, 51, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--copper-light);
+  border: 1px solid var(--copper-dark);
+}
+
+.btn-outline:hover {
+  border-color: var(--copper);
+  color: var(--cream);
+  background: rgba(184, 115, 51, 0.1);
+}
+
+.btn-copper {
+  background: var(--copper);
+  color: var(--cream);
+  border: 1px solid var(--copper-light);
+}
+
+.btn-copper:hover {
+  background: var(--copper-light);
+  box-shadow: 0 4px 20px rgba(184, 115, 51, 0.25);
+}
+
+/* ── AI FINDER ─────────────────────────────── */
+
+.ai-finder {
+  padding: 60px 0;
+  background: var(--cream);
+}
+
+.finder-card {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background: var(--oil-dark);
+  border-radius: var(--radius-lg);
+  padding: 40px 48px;
+  border: 1px solid var(--oil-mid);
+  /* T150 cavity back inspired shadow */
+  box-shadow: 
+    inset 0 1px 0 rgba(184, 115, 51, 0.1),
+    0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.finder-icon {
+  flex-shrink: 0;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--copper-dark), var(--copper));
+  border-radius: 50%;
+  color: var(--cream);
+}
+
+.finder-content h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.finder-content p {
+  color: var(--iron-silver);
+  font-size: 14px;
+  margin-bottom: 20px;
+  max-width: 560px;
+}
+
+/* ── PRODUCT SECTIONS ──────────────────────── */
+
+.products-section {
+  padding: 80px 0;
+}
+
+.products-section.alt {
+  background: var(--parchment);
+}
+
+.section-header {
+  margin-bottom: 48px;
+  position: relative;
+}
+
+/* T150 thin topline accent */
+.section-line {
+  width: 48px;
+  height: 2px;
+  background: var(--copper);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.section-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--copper);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.section-link:hover {
+  color: var(--copper-dark);
+}
+
+/* ── PRODUCT GRID (progressive blade lengths) ─ */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  /* T150 thin border topline */
+  border: 1px solid var(--iron-silver-light);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+/* Shimmer effect on hover (oil can light reflection) */
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--shimmer-x, 50%) var(--shimmer-y, 50%),
+    rgba(184, 115, 51, 0.06) 0%,
+    transparent 50%
+  );
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.product-card:hover::before {
+  opacity: 1;
+}
+
+.product-card:hover {
+  border-color: var(--copper);
+  box-shadow: 0 8px 32px rgba(184, 115, 51, 0.12);
+  transform: translateY(-3px);
+}
+
+.product-card.featured {
+  border-color: var(--copper);
+  /* Slightly highlighted */
+  box-shadow: 0 2px 12px rgba(184, 115, 51, 0.08);
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+}
+
+.product-badge.sale {
+  background: var(--copper);
+  color: var(--cream);
+}
+
+.product-badge.best {
+  background: var(--oil-black);
+  color: var(--copper-light);
+  border: 1px solid var(--copper-dark);
+}
+
+.product-badge.hot {
+  background: var(--oil-dark);
+  color: var(--copper-light);
+}
+
+.product-image {
+  padding: 32px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Matte background like T150 finish */
+  background: linear-gradient(180deg, var(--parchment), #fff);
+  min-height: 200px;
+}
+
+.product-placeholder {
+  color: var(--iron-silver);
+  opacity: 0.6;
+}
+
+.product-info {
+  padding: 16px 20px 20px;
+}
+
+.product-brand {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.product-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin: 6px 0 8px;
+  line-height: 1.4;
+  /* Compact, like the T150 profile */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.stars {
+  color: var(--copper);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.rating-count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.product-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-current {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.price-original {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* ── STUDIO CTA ────────────────────────────── */
+
+.studio-cta {
+  padding: 80px 0;
+  background: var(--parchment);
+}
+
+.studio-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--oil-black);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 320px;
+  border: 1px solid var(--oil-mid);
+}
+
+.studio-content {
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.studio-content h2 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--cream);
+  margin-bottom: 16px;
+}
+
+.studio-content p {
+  color: var(--iron-silver);
+  font-size: 15px;
+  margin-bottom: 28px;
+  max-width: 420px;
+}
+
+.studio-visual {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--oil-dark), var(--oil-mid));
+}
+
+/* T150 groove-inspired grid lines */
+.studio-grid-lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 40px;
+}
+
+.grid-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--copper-dark), var(--copper), var(--copper-dark), transparent);
+  opacity: 0.4;
+}
+
+.grid-line:nth-child(1) { width: 65%; margin-left: 20%; }
+.grid-line:nth-child(2) { width: 75%; margin-left: 15%; }
+.grid-line:nth-child(3) { width: 80%; margin-left: 12%; }
+.grid-line:nth-child(4) { width: 72%; margin-left: 18%; }
+.grid-line:nth-child(5) { width: 58%; margin-left: 24%; }
+
+/* ── NEWSLETTER ────────────────────────────── */
+
+.newsletter {
+  padding: 80px 0;
+  background: var(--oil-black);
+  border-top: 2px solid var(--copper-dark);
+}
+
+.newsletter-inner {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.newsletter-content h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+
+.newsletter-lead {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--copper);
+  margin-bottom: 8px;
+}
+
+.newsletter-content p {
+  color: var(--iron-silver);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 14px 18px;
+  background: var(--oil-dark);
+  border: 1px solid var(--oil-mid);
+  border-radius: var(--radius-sm);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.newsletter-form input::placeholder {
+  color: var(--text-muted);
+}
+
+.newsletter-form input:focus {
+  border-color: var(--copper);
+}
+
+.newsletter-disclaimer {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+
+/* ── FOOTER ────────────────────────────────── */
+
+.footer {
+  background: var(--oil-dark);
+  padding: 64px 0 32px;
+  border-top: 1px solid var(--oil-mid);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 16px;
+  max-width: 280px;
+  line-height: 1.7;
+}
+
+.footer .logo {
+  margin-bottom: 4px;
+}
+
+.footer-col h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 16px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  color: var(--iron-silver);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color var(--transition);
+}
+
+.footer-col a:hover {
+  color: var(--copper-light);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid var(--oil-mid);
+}
+
+.footer-bottom p {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-socials a {
+  color: var(--iron-silver);
+  transition: color var(--transition);
+}
+
+.footer-socials a:hover {
+  color: var(--copper);
+}
+
+/* ── RESPONSIVE ────────────────────────────── */
+
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin: 0 auto 32px;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-badges {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    display: none;
+  }
+
+  .studio-card {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-visual {
+    min-height: 160px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-bar .separator:nth-child(4),
+  .top-bar span:nth-child(5),
+  .top-bar .separator:nth-child(6),
+  .top-bar span:nth-child(7) {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--oil-black);
+    flex-direction: column;
+    padding: 20px 24px;
+    gap: 16px;
+    border-bottom: 1px solid var(--copper-dark);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-actions {
+    gap: 12px;
+  }
+
+  .mobile-toggle {
+    display: block;
+  }
+
+  .finder-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 32px 24px;
+  }
+
+  .finder-content p {
+    max-width: 100%;
+  }
+
+  .section-title {
+    font-size: 26px;
+  }
+
+  .studio-content {
+    padding: 36px 24px;
+  }
+
+  .studio-content h2 {
+    font-size: 24px;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-badges {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
